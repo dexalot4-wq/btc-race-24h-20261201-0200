@@ -94,6 +94,9 @@ await runBars({
       fresh = true;
     }
     for (const fill of batch.fills) {
+      // A buy that fills clears the pending flag; a buy the market
+      // rejects (slippage, no bar, ...) must clear it too, or the bot
+      // would sit flat forever believing an order is still in flight.
       if (fill.side === 'buy') buyPending = false;
     }
 
